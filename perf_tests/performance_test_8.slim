@@ -1,65 +1,26 @@
 initialize() {
 	defineConstant("M_RATE", 1e-2);        // Mutation rate
-	defineConstant("A", 0.01);             // Allelic effect size A
+	defineConstant("M_VAR", 1e-2);         // Variance of mutational steps
+	defineConstant("M_SD", sqrt(M_VAR));
 	defineConstant("S_VAR", 100.0);        // Width of the fitness function 
 	defineConstant("S_SD", sqrt(S_VAR));
+	defineConstant("E_VAR", 1.0);          // Environmental variance in phenotype 
+	defineConstant("E_SD", sqrt(E_VAR));
 	defineConstant("N", 500);              // Population size
 	defineConstant("N_LOCI", 200);         // Number of unlinked loci
 	
-	initializeMutationType("m1", 0.5, "f", 2*A);
-	initializeMutationType("m2", 0.5, "f", 0.0);  // for new mutations
-	m1.convertToSubstitution = F;
-	initializeGenomicElementType("g1", m2, 1.0);
+	initializeMutationType("m1", 0.5, "n", 0.0, M_SD);
+	initializeGenomicElementType("g1", m1, 1.0);
 	initializeGenomicElement(g1, 0, N_LOCI - 1);
 	initializeMutationRate(M_RATE);
 	initializeRecombinationRate(0.5);
 }
-mutation(m2)
-{
-	// if we already have an m1 mutation at the site, allow
-	// the new m2 mutation; we will remove the stack below
-	if (haplosome.containsMarkerMutation(m1, mut.position))
-		return T;
-	
-	// no m1 mutation is present, so unique down
-	return MUTS[mut.position];
-}
+mutationEffect(m1) { return 1.0; }
 1 late() {
 	sim.addSubpop("p1", N);
-	
-	// create canonical mutations that we will use throughout
-	target = p1.haplosomes[0];
-	target.addNewDrawnMutation(m1, seqLen(N_LOCI));
-	defineConstant("MUTS", target.mutations);
-	target.removeMutations();
 }
-1:3800 late() {
-	// implement back-mutations from A to a
-	m2muts = sim.mutationsOfType(m2);
-	
-	// do we have any m2 mutations segregating?
-	// if so, we have m1/m2 stacked mutations to remove
-	if (m2muts.length() > 0)
-	{
-		haplosomes = sim.subpopulations.haplosomes;
-		counts = haplosomes.countOfMutationsOfType(m2);
-		hasStacked = haplosomes[counts > 0];
-		
-		for (haplosome in hasStacked)
-		{
-			stacked_m2 = haplosome.mutationsOfType(m2);
-			stackPositions = stacked_m2.position;
-			all_m1 = haplosome.mutationsOfType(m1);
-			s = (match(all_m1.position, stackPositions) >= 0);
-			stacked_m1 = all_m1[s];
-			haplosome.removeMutations(c(stacked_m2, stacked_m1));
-		}
-	}
-	
-	// then calculate phenotypes and selection
-	inds = p1.individuals;
-	baseline = -A*N_LOCI*2;
-	counts = sapply(inds, "sum(applyValue.haplosomes.mutationCount);");
-	trait1 = baseline + 2*A*counts;
-	p1.individuals.fitnessScaling = dnorm(trait1, 2.0, S_SD);
+1:2500 late() {
+	inds = sim.subpopulations.individuals;
+	phenotypes = inds.sumOfMutationsOfType(m1) + rnorm(size(inds), sd=E_SD);
+	p1.individuals.fitnessScaling = dnorm(phenotypes, 0.0, S_SD);
 }

@@ -12,38 +12,31 @@
 cd "/path/to/repo/perf_tests/"
 
 
-echo "starting test 1A"
-for x in $(seq 100); do ./slim52 -s $x -time performance_test_1A.slim; done |& grep 'CPU time used:' | grep -o '[0-9]*\.[0-9]*' | paste -s -d ',' -
-for x in $(seq 100); do ./slim6 -s $x -time performance_test_1A.slim; done |& grep 'CPU time used:' | grep -o '[0-9]*\.[0-9]*' | paste -s -d ',' -
-echo "ending test 1A"
+echo "starting test 2A"
+for x in $(seq 100); do ./slim52 -s $x -time performance_test_2A.slim; done |& grep 'CPU time used:' | grep -o '[0-9]*\.[0-9]*' | paste -s -d ',' -
+for x in $(seq 100); do ./slim6 -s $x -time performance_test_2A.slim; done |& grep 'CPU time used:' | grep -o '[0-9]*\.[0-9]*' | paste -s -d ',' -
+echo "ending test 2A"
 echo
 
 
-echo "starting test 1B"
-for x in $(seq 100); do ./slim52 -s $x -time performance_test_1B.slim; done |& grep 'CPU time used:' | grep -o '[0-9]*\.[0-9]*' | paste -s -d ',' -
-for x in $(seq 100); do ./slim6 -s $x -time performance_test_1B.slim; done |& grep 'CPU time used:' | grep -o '[0-9]*\.[0-9]*' | paste -s -d ',' -
-echo "ending test 1B"
+echo "starting test 2B"
+for x in $(seq 100); do ./slim52 -s $x -time performance_test_2B.slim; done |& grep 'CPU time used:' | grep -o '[0-9]*\.[0-9]*' | paste -s -d ',' -
+for x in $(seq 100); do ./slim6 -s $x -time performance_test_2B.slim; done |& grep 'CPU time used:' | grep -o '[0-9]*\.[0-9]*' | paste -s -d ',' -
+echo "ending test 2B"
 echo
 
 
-echo "starting test 1C"
-for x in $(seq 100); do ./slim52 -s $x -time performance_test_1C.slim; done |& grep 'CPU time used:' | grep -o '[0-9]*\.[0-9]*' | paste -s -d ',' -
-for x in $(seq 100); do ./slim6 -s $x -time performance_test_1C.slim; done |& grep 'CPU time used:' | grep -o '[0-9]*\.[0-9]*' | paste -s -d ',' -
-echo "ending test 1C"
+echo "starting test 2C"
+for x in $(seq 100); do ./slim52 -s $x -time performance_test_2C.slim; done |& grep 'CPU time used:' | grep -o '[0-9]*\.[0-9]*' | paste -s -d ',' -
+for x in $(seq 100); do ./slim6 -s $x -time performance_test_2C.slim; done |& grep 'CPU time used:' | grep -o '[0-9]*\.[0-9]*' | paste -s -d ',' -
+echo "ending test 2C"
 echo
 
 
-echo "starting test 1D"
-for x in $(seq 100); do ./slim52 -s $x -time performance_test_1D.slim; done |& grep 'CPU time used:' | grep -o '[0-9]*\.[0-9]*' | paste -s -d ',' -
-for x in $(seq 100); do ./slim6 -s $x -time performance_test_1D.slim; done |& grep 'CPU time used:' | grep -o '[0-9]*\.[0-9]*' | paste -s -d ',' -
-echo "ending test 1D"
-echo
-
-
-echo "starting test 2"
-for x in $(seq 100); do ./slim52 -s $x -time performance_test_2.slim; done |& grep 'CPU time used:' | grep -o '[0-9]*\.[0-9]*' | paste -s -d ',' -
-for x in $(seq 100); do ./slim6 -s $x -time performance_test_2_MT.slim; done |& grep 'CPU time used:' | grep -o '[0-9]*\.[0-9]*' | paste -s -d ',' -
-echo "ending test 2"
+echo "starting test 2D"
+for x in $(seq 100); do ./slim52 -s $x -time performance_test_2D.slim; done |& grep 'CPU time used:' | grep -o '[0-9]*\.[0-9]*' | paste -s -d ',' -
+for x in $(seq 100); do ./slim6 -s $x -time performance_test_2D.slim; done |& grep 'CPU time used:' | grep -o '[0-9]*\.[0-9]*' | paste -s -d ',' -
+echo "ending test 2D"
 echo
 
 
@@ -62,7 +55,7 @@ echo
 
 
 echo "starting test 5"
-for x in $(seq 100); do ./slim6 -s $x -time performance_test_5.slim; done |& grep 'CPU time used:' | grep -o '[0-9]*\.[0-9]*' | paste -s -d ',' -
+for x in $(seq 100); do ./slim52 -s $x -time performance_test_5.slim; done |& grep 'CPU time used:' | grep -o '[0-9]*\.[0-9]*' | paste -s -d ',' -
 for x in $(seq 100); do ./slim6 -s $x -time performance_test_5_MT.slim; done |& grep 'CPU time used:' | grep -o '[0-9]*\.[0-9]*' | paste -s -d ',' -
 echo "ending test 5"
 echo
@@ -76,7 +69,7 @@ echo
 
 
 echo "starting test 7"
-for x in $(seq 100); do ./slim52 -s $x -time performance_test_7.slim; done |& grep 'CPU time used:' | grep -o '[0-9]*\.[0-9]*' | paste -s -d ',' -
+for x in $(seq 100); do ./slim6 -s $x -time performance_test_7.slim; done |& grep 'CPU time used:' | grep -o '[0-9]*\.[0-9]*' | paste -s -d ',' -
 for x in $(seq 100); do ./slim6 -s $x -time performance_test_7_MT.slim; done |& grep 'CPU time used:' | grep -o '[0-9]*\.[0-9]*' | paste -s -d ',' -
 echo "ending test 7"
 echo
@@ -86,5 +79,12 @@ echo "starting test 8"
 for x in $(seq 100); do ./slim52 -s $x -time performance_test_8.slim; done |& grep 'CPU time used:' | grep -o '[0-9]*\.[0-9]*' | paste -s -d ',' -
 for x in $(seq 100); do ./slim6 -s $x -time performance_test_8_MT.slim; done |& grep 'CPU time used:' | grep -o '[0-9]*\.[0-9]*' | paste -s -d ',' -
 echo "ending test 8"
+echo
+
+
+echo "starting test 9"
+for x in $(seq 100); do ./slim52 -s $x -time performance_test_9.slim; done |& grep 'CPU time used:' | grep -o '[0-9]*\.[0-9]*' | paste -s -d ',' -
+for x in $(seq 100); do ./slim6 -s $x -time performance_test_9_MT.slim; done |& grep 'CPU time used:' | grep -o '[0-9]*\.[0-9]*' | paste -s -d ',' -
+echo "ending test 9"
 echo
 

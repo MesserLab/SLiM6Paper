@@ -1,15 +1,21 @@
 initialize() {
-	initializeMutationType("m2", 0.5, "f", 0.0);
-	initializeMutationType("m3", 0.5, "g", -0.03, 0.2);
-	initializeMutationType("m4", 0.5, "e", 0.1);
-	
-	initializeGenomicElementType("g1", c(m2,m3,m4), c(2,8,0.01));
-	initializeGenomicElement(g1, 0, 999999);
-	
-	initializeRecombinationRate(1e-8);
 	initializeMutationRate(1e-7);
+	initializeMutationType("m2", 0.5, "f", -0.01);
+	initializeGenomicElementType("g1", m2, 1.0);
+	initializeGenomicElement(g1, 0, 99999);
+	initializeRecombinationRate(1e-8);
 }
 1 early() {
 	sim.addSubpop("p1", 500);
 }
-200000 early() { }
+mutation(m2) {
+	mut.setValue("dom", runif(1));
+	return T;
+}
+mutationEffect(m2) {
+   if (homozygous)
+      return 1.0 + mut.selectionCoeff;
+   else
+      return 1.0 + mut.getValue("dom") * mut.selectionCoeff;
+}
+50000 late() { }

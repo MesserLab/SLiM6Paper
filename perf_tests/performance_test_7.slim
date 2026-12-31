@@ -1,26 +1,21 @@
 initialize() {
-	defineConstant("M_RATE", 1e-2);        // Mutation rate
-	defineConstant("M_VAR", 1e-2);         // Variance of mutational steps
-	defineConstant("M_SD", sqrt(M_VAR));
-	defineConstant("S_VAR", 100.0);        // Width of the fitness function 
-	defineConstant("S_SD", sqrt(S_VAR));
-	defineConstant("E_VAR", 1.0);          // Environmental variance in phenotype 
-	defineConstant("E_SD", sqrt(E_VAR));
-	defineConstant("N", 500);              // Population size
-	defineConstant("N_LOCI", 200);         // Number of unlinked loci
-	
-	initializeMutationType("m1", 0.5, "n", 0.0, M_SD);
+	initializeTrait("trait", "a", substitutionAccumulation=F);
+	initializeMutationRate(1e-7);
+	initializeMutationType("m1", 0.5, "n", 0.0, 0.1);
+	m1.convertToSubstitution = F;
 	initializeGenomicElementType("g1", m1, 1.0);
-	initializeGenomicElement(g1, 0, N_LOCI - 1);
-	initializeMutationRate(M_RATE);
-	initializeRecombinationRate(0.5);
+	initializeGenomicElement(g1, 0, 99999);
+	initializeRecombinationRate(1e-8);
 }
-mutationEffect(m1) { return 1.0; }
-1 late() {
-	sim.addSubpop("p1", N);
+1 early() {
+	sim.addSubpop("p1", 500);
 }
-1:2500 late() {
+1: late() {
+	sim.demandPhenotype(NULL, "trait");
+	
 	inds = sim.subpopulations.individuals;
-	phenotypes = inds.sumOfMutationsOfType(m1) + rnorm(size(inds), sd=E_SD);
-	p1.individuals.fitnessScaling = dnorm(phenotypes, 0.0, S_SD);
+	scale = dnorm(5.0, 5.0, 2.0);
+	gaussian = dnorm(inds.trait, 5.0, 2.0);
+	inds.fitnessScaling = 1.0 + gaussian / scale;
 }
+70000 late() {}

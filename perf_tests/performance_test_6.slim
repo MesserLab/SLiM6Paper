@@ -1,21 +1,15 @@
 initialize() {
-	initializeTrait("trait", "a", substitutionAccumulation=F);
-	initializeMutationRate(1e-7);
-	initializeMutationType("m1", 0.5, "n", 0.0, 0.1);
-	m1.convertToSubstitution = F;
-	initializeGenomicElementType("g1", m1, 1.0);
-	initializeGenomicElement(g1, 0, 99999);
+	initializeMutationType("m2", 0.5, "f", 0.0);
+	initializeMutationType("m3", 0.5, "g", -0.03, 0.2);
+	initializeMutationType("m4", 0.5, "e", 0.1);
+	
+	initializeGenomicElementType("g1", c(m2,m3,m4), c(2,8,0.01));
+	initializeGenomicElement(g1, 0, 999999);
+	
 	initializeRecombinationRate(1e-8);
+	initializeMutationRate(1e-7);
 }
 1 early() {
 	sim.addSubpop("p1", 500);
 }
-1: late() {
-	sim.demandPhenotype(NULL, "trait");
-	
-	inds = sim.subpopulations.individuals;
-	scale = dnorm(5.0, 5.0, 2.0);
-	gaussian = dnorm(inds.trait, 5.0, 2.0);
-	inds.fitnessScaling = 1.0 + gaussian / scale;
-}
-70000 late() {}
+200000 early() { }
